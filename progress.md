@@ -1,0 +1,67 @@
+# Keytone Studio 进度记录
+
+## 2026-06-09
+- 读取 `键盘声音乐器设计文档.md`，确认 MVP 范围。
+- 确认项目为空目录，仅有设计文档。
+- 确认当前目录不是 Git 仓库，无法提交设计或计划文档。
+- 创建 `task_plan.md`、`findings.md`、`progress.md` 作为持久化工作记录。
+- 创建 `package.json`、`tsconfig.json`、`vite.config.ts`、`index.html` 和核心测试。
+- `npm install` 首次因缓存/网络限制失败，提权后成功安装依赖。
+- 按 TDD 确认测试红灯：缺少 `keyMapper`、`typingAnalyzer`、`recordingController` 模块。
+- 实现核心模块后运行 `npm test`，9 个单元测试通过。
+- 添加 Sequencer 先行测试，确认缺失模块红灯后实现即时/量化调度，最终 12 个测试通过。
+- 实现 Web Audio SynthEngine、主应用 UI、Canvas 可视化、虚拟键盘、录制回放和 JSON 导入导出。
+- 修复 TypeScript 严格检查发现的 nullable 收窄和音频节点非空问题。
+- 验证结果：`npm test` 通过，4 个测试文件 12 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 提权后通过，生成 `dist/index.html`、CSS 和 JS 资源。
+- 启动 Vite dev server 后确认 `http://127.0.0.1:5173` 返回页面，`/src/main.ts` 可访问。
+- 根据用户最新要求添加语言切换控件；界面文案支持中文/英文切换。
+- 新增 `tests/i18n.test.ts`，先确认缺少 i18n 模块红灯，再实现 `src/core/i18n.ts` 和 UI 接入。
+- 验证结果：`npm test` 通过，5 个测试文件 13 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 提权后通过。
+- 用户确认 UI 重设计方向后，将界面改为单屏演奏台：左侧输入、中间 Canvas、右侧控制/映射、底部 sticky 虚拟键盘。
+- 新增 `tests/layoutContract.test.ts` 锁定布局契约，先确认旧布局红灯，再完成 DOM/CSS 重构。
+- 验证结果：`npm test` 通过，7 个测试文件 15 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 提权后通过。
+- 根据反馈补齐中文覆盖：音阶选项、预设描述、映射预览、键盘提示和录制状态。
+- 新增 `src/core/mappingPreview.ts` 与 `tests/mappingPreview.test.ts`，展示当前音阶音名和键盘声音映射。
+- 虚拟键盘键帽增加音高/声音提示；录制中主按钮切换为“停止录制 / Stop Recording”并高亮。
+- 验证结果：`npm test` 通过，6 个测试文件 14 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 提权后通过。
+- 根据反馈修复右侧录制按钮和键盘声音预览重叠：右侧 Dock 改为隐藏外层溢出，映射预览区域独立滚动，录制状态、按钮和导入导出区域保持在固定网格行。
+- 更新 `tests/layoutContract.test.ts` 增加防重叠布局契约；先确认缺少滚动边界时红灯，再修改 CSS 通过。
+- 验证结果：`npm test` 通过，7 个测试文件 16 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 首次因沙箱内 Vite/esbuild `spawn EPERM` 失败，提权后通过。
+- 根据反馈修复底部键盘遮挡音符动画：Canvas 音符粒子和时间线增加底部安全区，不再贴着画布底部生成。
+- 新增 `tests/visualizerLayout.test.ts`，先确认缺少 `KEYBOARD_SAFE_AREA` 时红灯，再修改 `src/visuals/visualizer.ts` 通过。
+- 验证结果：`npm test` 通过，8 个测试文件 17 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 首次因沙箱内 Vite/esbuild `spawn EPERM` 失败，提权后通过。
+- 二次排查确认固定 108px Canvas 留白不足以解决遮挡，根因是底部键盘使用 sticky 覆盖在演奏区上方，且键盘真实高度约为多行键帽高度。
+- 将 `.studio-shell` 改为 `height: 100vh` 且 `overflow: hidden` 的三行网格；`.keyboard-section` 改为普通 `position: relative` 布局行；`.performance-deck` 和 Canvas 允许在剩余高度内收缩。
+- 更新 `tests/layoutContract.test.ts`，锁定底部键盘必须占用真实布局行且不能 sticky 覆盖；更新 `tests/visualizerLayout.test.ts`，将 Canvas 内部避让改为普通底部 gutter。
+- 验证结果：`npm test` 通过，8 个测试文件 18 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 首次因沙箱内 Vite/esbuild `spawn EPERM` 失败，提权后通过。
+- 根据反馈将键盘声音预览从右侧 Dock 移到底部固定窗口，放在虚拟键盘左侧并排展示；右侧 Dock 只保留状态、预设说明、录制、播放和导入导出。
+- 更新 `tests/layoutContract.test.ts`，锁定底部 `.keyboard-section` 内必须同时包含 `mapping-panel` 和 `keyboard-grid`，并要求右侧 `.control-dock` 不再包含映射预览。
+- 验证结果：`npm test` 通过，8 个测试文件 19 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 首次因沙箱内 Vite/esbuild `spawn EPERM` 失败，提权后通过。
+- 根据反馈优化键盘声音预览的响应式宽度：宽屏下底部预览列从窄固定栏改为 `minmax(360px, 0.42fr)`，键盘列为 `0.58fr`。
+- 新增 1180px 断点，中小屏下底部区域改为单列，声音预览整行显示在键盘上方，避免低分辨率屏幕压缩预览框。
+- 更新 `tests/layoutContract.test.ts`，锁定宽屏比例和 1180px 以下单列布局。
+- 验证结果：`npm test` 通过，8 个测试文件 19 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 首次因沙箱内 Vite/esbuild `spawn EPERM` 失败，提权后通过。
+- 根据反馈取消底部键盘声音预览的内部滚动和高度限制，改为紧凑全展开布局。
+- 调整 `.mapping-list` 为两列紧凑网格，压缩音阶标签和映射条目间距，底部 `.mapping-panel` 使用 `overflow: visible` 直接展示全部。
+- 更新 `tests/layoutContract.test.ts`，锁定底部映射预览不能设置 `max-height`，且必须 `overflow: visible`。
+- 验证结果：`npm test` 通过，8 个测试文件 19 个测试全部通过。
+- 验证结果：`npm run typecheck` 通过。
+- 验证结果：`npm run build` 首次因沙箱内 Vite/esbuild `spawn EPERM` 失败，提权后通过。
